@@ -32,6 +32,9 @@ while (1)
         case("/"):
             console.log(first/second)
             break
+        default:
+            console.log("Invalid expression")
+            break
     }
     
     console.log(arr)
