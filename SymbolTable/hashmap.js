@@ -1,5 +1,3 @@
-const prompt = require("prompt-sync")()
-
 class HashNode
 {
     constructor(key,value)
@@ -22,6 +20,15 @@ class Hashtable
     insert(key,value)
     {
         var asciiIndex = this.getAsciiIndex(key)
+        if(this.storage[asciiIndex] != null)
+        {
+            //if the index to be filled is already filled but have differing key, rehash again
+            if(this.storage[asciiIndex].key != key)
+            {
+                this.rehash()
+            }
+            asciiIndex = this.getAsciiIndex(key)
+        }
         this.storage[asciiIndex] = new HashNode(key,value)
         this.filled += 1
         this.checkSize()
@@ -107,7 +114,6 @@ class Hashtable
 }
 
 dict1 = new Hashtable()
-
 
 dict1.insert("Name",92301829)
 dict1.insert("Name",99999)

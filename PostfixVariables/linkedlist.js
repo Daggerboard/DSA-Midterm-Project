@@ -1,5 +1,3 @@
-const prompt = require("prompt-sync")()
-
 class Node
 {
     constructor(key,value)
@@ -12,6 +10,7 @@ class Node
 
 function addNode(node,key,value)
 {
+    //go through the entire linkedList to the last node to attach a node at the end
     while(node.next != null)
     {
         node = node.next
@@ -21,8 +20,10 @@ function addNode(node,key,value)
 
 function initLinkedList()
 {
+    //create a pointer to a node instance
     var linkedList = new Node("A",0)
     
+    //add 25 nodes
     for(var letter = 1;letter < 26;letter++)
     {
         addNode(linkedList,String.fromCharCode(letter+65),0)
@@ -42,8 +43,10 @@ function printLinkedList(node)
 
 function assignNode(node,key,value)
 {
+    //while the current node is not null
     while(node != null)
     {
+        //if the current node is the target
         if(node.key == key)
         {
             node.value = value
@@ -55,8 +58,10 @@ function assignNode(node,key,value)
 
 function getValue(node,key)
 {
+    //while the current node is not null
     while(node != null)
     {
+        //if the current node is the target
         if(node.key == key)
         {
             return node.value
@@ -65,11 +70,13 @@ function getValue(node,key)
     }
 }
 
+//init a linked list of size 26 with all the alphabet value set to 0
 linkedList = initLinkedList()
 
-while(1)
+expressions = ["a 3 =","z 5 =","a z +"]
+for(let index = 0;index<expressions.length;index++)
 {
-    var expression = prompt("Enter expression").split(" ")
+    var expression = expressions[index].split(" ")
     var first = expression[0].toUpperCase()
     var second = expression[1].toUpperCase()
     switch(expression[2])
